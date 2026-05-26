@@ -1,0 +1,94 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.blockCooperation{
+    background-color: #FFFFFF;
+    width: 100%;
+    height: 150px;
+    padding-top: 75px;
+    @extend %flex-center-style;
+    @media screen and (min-width: $tablet){
+        height: 160px;
+        padding-top: 65px;
+    }
+    @media screen and (min-width: 1200px){
+        padding-top: 92px;
+        height: 240px;
+    }
+    .title{
+        @include font('Montserrat', 600, 22px, 76px);
+            color: #6AAD85;
+            text-transform: uppercase;
+            @extend %flex-center-style;
+            @media screen and (min-width: $tablet){
+                font-size: 35px;
+            }
+            @media screen and (min-width: $desktop){
+                font-size: 50px;
+            }
+    }
+}
+.blockButtons{
+    display: flex;
+    justify-content: space-between;
+
+}
+.buttonRecruting, .buttonVacancies, .linkLogin, .buttonLogin {
+    @include transition(all);
+    background: #036E58;
+    display: inline-block;
+    padding: 8px 15px;
+    min-width: 85px;
+    color: $white-color;
+    @include font("Open Sans", 600, 14px, 1.14);
+    @media screen and (min-width: $tablet){
+        font-size: 16px;
+        min-width: 115px;
+    }
+    @media screen and (min-width: 1200px){
+        padding: 14px 50px;
+        font-size: 18px;
+    }
+    &:hover, &:focus, &.active {
+        cursor: pointer;
+        background: #0C9955;
+    }
+}
+.buttonVacancies{
+    min-width: 105px;
+    box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.31);
+    border-radius: 25px 0px 0px 0px;
+    @media screen and (min-width: $tablet){
+        min-width: 125px;
+        border-radius: 50px 0px 0px 0px;
+    }
+   
+}
+.buttonRecruting{
+    border-radius: 25px 25px 0px 0px;
+    margin-left: -17px;
+    @media screen and (min-width: $tablet){
+        margin-left: -27px;
+        border-radius: 50px 50px 0px 0px;
+    }
+    @media screen and (min-width: 1200px){
+        margin-left: -45px;
+    }
+}
+
+.linkLogin, .buttonLogin{
+    box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.31);
+    border-radius: 25px 0px 0px 0px;
+    @media screen and (min-width: $tablet){
+        margin-left: -25px;
+        border-radius: 50px 50px 0px 0px;
+    }
+}
+    .buttonLogin{
+        border: none;
+        outline: 0;
+        &:hover, &:focus, &.active {
+            outline: 0;
+        }
+}

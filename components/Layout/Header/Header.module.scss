@@ -1,0 +1,41 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100vw;;
+  background-color: $primary-color;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  @media screen and (min-width: 1200px) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  &.active {
+    background-color: $primary-color;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  }
+}
+.headerContainer {
+  @extend %flex-center-style;
+  padding: 0 20px 0 0;
+  width: 100%;
+
+  @media screen and (min-width: 1024px) {
+    padding-left: 45px;
+    padding-right: 35px;
+
+  }
+  @media screen and (min-width: 1200px) {
+    padding-left: 65px;
+    padding-right: 75px;
+    min-height: 92px;
+  }
+
+  @media screen and (min-width: 320px) and (max-width: 1199px) {
+    min-height: 65px;
+  }
+}

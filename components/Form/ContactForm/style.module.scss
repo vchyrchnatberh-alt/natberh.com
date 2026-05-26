@@ -1,0 +1,215 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.container {
+  font-family: "Inter";
+  max-width: 678px;
+
+  @media screen and (max-width: 767px) {
+    min-width: 340px;
+  }
+}
+
+.subtitle {
+  font-size: 20px;
+  margin-right: auto;
+}
+
+.fields {
+  margin: 0 auto;
+  @extend %flex-center-style;
+  flex-direction: column;
+  min-width: 340px;
+
+  form {
+    width: 100%;
+    @extend %flex-center-style;
+    flex-direction: column;
+    margin: 2rem 0 3rem 0;
+
+    .inputGroup {
+      width: 100%;
+      margin: 0 -30px;
+      @media screen and (min-width: $tablet) {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    .inputDiv {
+      position: relative;
+      margin: 0 30px 10px 30px;
+      height: 60px;
+      @media screen and (max-width: 767px) {
+        width: 100%;
+      }
+      min-width: 308px;
+    }
+
+    input,
+    .phoneInput {
+      @include font("Montserrat", 400, 16px, 1.4);
+
+      @media screen and (max-width: 767px) {
+        min-width: 340px;
+      }
+      border-radius: 0;
+      width: 100%;
+      height: 2.4rem;
+      color: white;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+      background-color: transparent;
+
+      &::placeholder {
+        color: $white-color;
+      }
+
+      &:focus,
+      &:hover {
+        box-shadow: none;
+        border-bottom: 2px solid #6aad85;
+      }
+    }
+
+    .pInput {
+      display: flex;
+      align-items: center;
+    }
+
+    .dropDown {
+      color: black;
+      width: 353px;
+      background-color: $tertiary-color;
+      margin-top: 0;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .dropDownButton {
+      background-color: transparent;
+      border: none;
+    }
+
+    .inputIcon {
+      display: block;
+      position: absolute;
+      right: 0;
+      top: 10px;
+    }
+
+    input:focus {
+      outline: none;
+      border-bottom: 2px solid #6aad85;
+    }
+
+    .error {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 15px;
+      color: #eb5757;
+      padding-top: 8px;
+      position: absolute;
+      bottom: 0;
+    }
+
+    .errorName {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 15px;
+      color: #eb5757;
+      padding-top: 8px;
+      position: absolute;
+      top: 32px;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus {
+      transition: background-color 600000s 0s, color 600000s 0s;
+    }
+
+    .checkboxes {
+      height: max-content;
+      margin: 50px auto;
+      position: relative;
+
+      .error {
+        top: 20px;
+        height: 30px;
+      }
+
+      @media screen and (max-width: 767px) {
+        width: 340px;
+      }
+    }
+
+    .butt {
+      min-height: 8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+
+      @media screen and (max-width: 767px) {
+        align-items: center;
+      }
+
+      .error {
+        left: 0;
+        top: 25px;
+      }
+
+      textarea {
+        width: 340px;
+        height: max-content;
+        font-family: "Inter";
+        color: white;
+        font-size: 1rem;
+        background-color: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+        resize: none;
+        margin-bottom: 20px;
+
+        @media screen and (min-width: $tablet) {
+          width: 678px;
+        }
+      }
+
+      textarea::placeholder {
+        font-size: 16px;
+        color: $white-color;
+      }
+
+      textarea:focus, textarea:hover {
+        outline: none;
+        border: none;
+        border-bottom: 2px solid #6aad85;
+      }
+      textarea:-webkit-autofill,
+      textarea:-webkit-autofill:focus {
+        transition: background-color 600000s 0s, color 600000s 0s;
+      }
+    }
+  }
+}
+
+.fromAnimation {
+  animation-name: formAni;
+}
+
+@keyframes formAni {
+  0% {
+    transform: translateX(-200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,1 @@
+export const photosLink = 'https://natberhstorage.blob.core.windows.net/natberh-landing/portfolio'

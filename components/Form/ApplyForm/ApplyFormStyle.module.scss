@@ -1,0 +1,150 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.container {
+  width: 100%;
+background-color: transparent;
+}
+.formBox {
+  @extend %flex-center-style;
+  flex-direction: column;
+//   margin: 0 auto;
+//   max-width: 580px;
+//   padding: 20px 15px 5px;
+}
+
+.form {
+  width: 100%;
+  @extend %flex-center-style;
+  flex-direction: column;
+
+  :global {
+    .ant-form-item .ant-form-item-label > label {
+        @include font("Montserrat", 600, 24px, 1.4);
+       color: white !important;
+     }
+      .ant-upload-wrapper .ant-upload-list .ant-upload-list-item .ant-upload-list-item-actions .anticon {
+        color: #eb5757 !important;
+      }
+      .ant-upload-wrapper .ant-upload-list .ant-upload-list-item .ant-upload-icon .anticon {
+        color: #0c9955;
+      }
+   }
+
+  .formItem {
+    position: relative;
+    width: 100%;
+    @media screen and (min-width: $tablet) {
+      width: 480px;
+    }
+    :global {
+      .ant-form-item-label > label.ant-form-item-required:before {
+        content: unset;
+      }
+      .ant-form-item-label  {
+        color: white !important;
+      }
+      .ant-input {
+        background-color: transparent;
+        color: white;
+padding: 0 !important;
+      }
+
+    }
+  }
+
+  .input {
+    @include font("Montserrat", 400, 16px, 1.4);
+    :global {
+
+      .ant-input-suffix {
+        margin-inline-end: 6px !important;
+        .anticon.ant-input-password-icon {
+          color: white;
+        }
+      }
+    }
+    @media screen and (max-width: 767px) {
+      min-width: 260px;
+      height: 40px;
+   
+    }
+    &::placeholder {
+        color: #D3D3D3;
+    }
+    border-radius: 0;
+    width: 100%;
+    height: 45px;
+    color: white;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+
+    &:focus,
+    &:hover {
+      box-shadow: none;
+      border-bottom: 2px solid #6aad85;
+    }
+  }
+
+  .input:focus {
+    outline: none;
+    border-bottom: 2px solid #6aad85;
+  }
+
+  .error {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 15px;
+    color: #eb5757;
+    padding-top: 8px;
+    position: absolute;
+    bottom: -30px;
+  }
+
+  button {
+margin: 0 auto;
+  }
+
+  .upload {
+    border-radius: 0;
+    display: block;
+    width: 100%;
+    min-height: 28px;
+    color: white;
+    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+    :global{
+        .ant-upload-wrapper {
+            display: block;
+            color: white !important;
+            background-color: transparent;
+            outline: 0;
+        }
+        .ant-upload {
+          width: 100%;
+          min-height: 28px;
+        }
+        .ant-upload-wrapper .ant-upload-list .ant-upload-list-item .ant-upload-list-item-actions .anticon {
+          color: $white-color !important;
+        }
+    }
+    .uploadBtn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+        padding: 5px 8px;
+        background-color: transparent;
+        border: none;
+        color: #D3D3D3;
+        outline: none;
+
+    }
+  }
+}

@@ -1,0 +1,123 @@
+@import "styles/utils/variables.scss";
+@import "styles/utils/mixins.scss";
+@import "styles/utils/placeholders.scss";
+
+.primaryButton {
+  @extend %button-base-style;
+  background: #0c9955;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+
+  &:hover {
+    cursor: pointer;
+    color: #fff;
+  }
+  &::after {
+    content: "";
+    background: #086337;
+    position: absolute;
+    z-index: -1;
+    padding: 0.85em 0.75em;
+    display: block;
+    transition: all 0.35s;
+    top: 0;
+    bottom: 0;
+    left: -100%;
+    right: 100%;
+
+    border-top-right-radius: 39px;
+    border-bottom-right-radius: 39px;
+  }
+
+  &:hover::after {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    transition: all 0.35s;
+  }
+}
+
+.hamburger {
+  @media only screen and (max-width: 915px) {
+    z-index: -1;
+    position: fixed;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: $primary-color;
+    top: -23px;
+    left: 9%;
+    //left: 52%;
+    transform: translate(-50%, 50%);
+    display: block;
+    //padding-top: 15px;
+    padding-top: 10px;
+    touch-action: pan-y;
+    border: 0;
+    //box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.25);
+    outline: 0;
+    .bar {
+      display: block;
+     /*  width: 9px;
+      height: 9px; */
+      width: 13px;
+      height: 13px;
+      border-bottom: 1.5px solid $white-color;
+      border-right: 1.5px solid $white-color;
+      transform: rotate(45deg);
+      margin: 0 auto;
+      animation: hamburger 2s infinite;
+      &:nth-child(2) {
+        animation-delay: -0.2s;
+      }
+    }
+/*
+    @keyframes hamburger {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) translate(-2px, -2px);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(45deg) translate(-2px, -2px);
+      }
+    } */
+
+    @keyframes hamburger {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) translate(-2px, 0px);
+      }
+      50% {
+        opacity: 1;
+        transform: rotate(45deg) translate(0, 2px);
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(45deg) translate(0, 2px);
+      }
+    }
+
+    &.active {
+      @include transition(all);
+      transition-delay: 0.2s;
+      border-radius: 50%;
+      opacity: 0;
+      top: 330px;
+      left: 50%;
+      transform:  rotate(180deg) translate(8px, 0);
+      z-index: 4;
+      opacity: 1;
+      box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.25);
+    }
+  }
+  display: none;
+}

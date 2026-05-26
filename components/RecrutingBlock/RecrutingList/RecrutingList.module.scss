@@ -1,0 +1,178 @@
+@import 'styles/utils/variables';
+
+@import 'styles/utils/mixins';
+
+@import 'styles/utils/placeholders';
+
+.cardsList {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 50px;
+
+    .card {
+        // width: calc((100% - 2 * 30px) / 2);
+        // margin-right: 30px;
+        display: flex;
+        margin-bottom: 20px;
+
+        .blockPhoto {
+            position: relative;
+            width: 123px;
+            height: 164px;
+            margin-right: 10px;
+            border: 5px solid #0c9955;
+
+            @media screen and (min-width: 1024px) {
+                width: 207px;
+                height: 272px;
+                margin-right: 20px;
+                border: 9px solid #0c9955;
+            }
+
+            .image {
+                display: block;
+                height: 158px;
+
+                @media screen and (min-width: 1024px) {
+                    width: 207px;
+                    height: 263px;
+                }
+            }
+
+            .blockIcons {
+                position: absolute;
+                top: -7%;
+                left: -5%;
+                display: flex;
+                flex-direction: column;
+                padding: 13px 5px;
+                background-color: #0c9955;
+            }
+
+            .wrappenPhoto {
+                position: relative;
+                top: -7%;
+                left: -5%;
+            }
+        }
+
+        .blockInfo {
+            .title {
+                color: #ffffff;
+
+                @include font('Montserrat', 600, 16px, 1.7);
+
+                @media screen and (min-width: $tablet) {
+                    font-size: 18px;
+                }
+
+                @media screen and (min-width: 1200px) {
+                    margin-bottom: 18px;
+                    font-size: 24px;
+                }
+            }
+
+            .text {
+                display: flex;
+                flex-direction: column;
+                margin-bottom: 3px;
+
+                @include font('Montserrat', 600, 14px, 1.4);
+
+                @media screen and (min-width: $tablet) {
+                    margin-bottom: 8px;
+                }
+
+                @media screen and (min-width: 1200px) {
+                    margin-bottom: 10px;
+                    font-size: 18px;
+                }
+
+                .span {
+                    // margin-top: 6px;
+                    @include font('Montserrat', 400, 12px, 1.4);
+                    transition: color 0.25s ease-in;
+
+                    &:hover {
+                        cursor: pointer;
+                        color: $hover-color;
+                      }
+
+                    @media screen and (min-width: $tablet) {
+                        font-size: 14px;
+                    }
+
+                    @media screen and (min-width: 1200px) {
+                        font-size: 18px;
+                    }
+                }
+
+            }
+            .icon {
+                @include font('Montserrat', 400, 24px, 1);
+                transition: color 0.25s ease-in;
+
+                &:hover {
+                    cursor: pointer;
+                    color: $hover-color;
+                }
+
+                @media screen and (max-width: $tablet) {
+                    @include font('Montserrat', 400, 18px, 1);
+                }
+            }
+        }
+    }
+}
+
+.blockSocialNetworks {
+    display: flex;
+
+    .socialNetworks {
+        margin: 10px;
+
+        svg {
+            width: 30px;
+            height: 30px;
+        }
+    }
+}
+
+.card:nth-child(2n) {
+    @media screen and (min-width: $tablet) {
+        flex-direction: row-reverse;
+        text-align: end;
+    }
+}
+
+.blockInfo:nth-child(2n) {
+    @media screen and (min-width: $tablet) {
+        margin-right: 10px;
+    }
+
+    @media screen and (min-width: 1024px) {
+        margin-right: 20px;
+    }
+}
+
+.blockIcons svg {
+    width: 23px;
+    height: 23px;
+}
+
+.card:nth-child(2n) .blockPhoto .wrappenPhoto {
+    position: relative;
+    top: -7%;
+    left: 5%;
+}
+
+.card:nth-child(2n) .blockPhoto .blockIcons {
+    left: 5%;
+}
+
+.card:nth-child(2n) .blockInfo .blockSocialNetworks {
+    justify-content: end;
+}

@@ -1,0 +1,22 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.modal {
+  :global {
+    .ant-modal-content {
+      background-color: rgba(255, 255, 255, 0.25);
+      // backdrop-filter: blur(3.5px);
+      border-radius: 24px;
+      padding-top: 30px;
+      padding-bottom: 30px;
+    }
+  }
+}
+.head {
+  .title {
+    @include font("Montserrat", 500, 24px, 1.17);
+    text-align: center;
+    color: #ffffff;
+  }
+}

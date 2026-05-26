@@ -1,0 +1,33 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/background/contactsBackground.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  .wrapper {
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+
+    .label{
+      @include font("Montserrat", 600, 40px, 2.0);
+      margin-bottom: 20px;
+      color: $white-color;
+    }
+    .text{
+      @include font("Montserrat", 600, 30px, 1.5);
+      color: $white-color;
+    }
+  }
+}

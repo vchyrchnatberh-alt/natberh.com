@@ -1,0 +1,10 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.containerBack {
+  background-image: url('/background/ContactsBackground.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

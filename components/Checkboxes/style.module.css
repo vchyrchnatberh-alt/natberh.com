@@ -1,0 +1,58 @@
+.container {
+  width: 75%;
+  height: -webkit-max-content;
+  height: -moz-max-content;
+  height: max-content;
+  background-color: transparent;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 0;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  border: none;
+  margin-top: 1rem;
+  gap: 1rem 2rem;
+}
+
+@media screen and (max-width: 767px) {
+  .container {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+}
+
+.container .checkbox {
+  width: 148px;
+  height: 44px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 44px;
+  border-radius: 19px;
+  cursor: pointer;
+  background-color: transparent;
+  color: #6AAD85;
+  border: 1px solid #6AAD85;
+}
+
+.container .checkbox:hover {
+  background-color: #025744;
+}
+
+.container .checkboxChecked {
+  width: 148px;
+  height: 44px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 44px;
+  border-radius: 19px;
+  cursor: pointer;
+  background-color: #6AAD85;
+  color: white;
+  border: none;
+}
+
+.container .checkboxChecked:hover {
+  background-color: #4F8063;
+}
+/*# sourceMappingURL=style.module.css.map */

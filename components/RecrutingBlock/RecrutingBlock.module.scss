@@ -1,0 +1,78 @@
+@import 'styles/utils/variables';
+@import 'styles/utils/mixins';
+@import 'styles/utils/placeholders';
+
+.blockRecruting {
+    width: 100%;
+    // padding: 36px 170px 40px 170px;
+    padding: 30px 15px;
+    background-image: url('/background/cooperationBackground.webp');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: $white-color;
+    @media screen and (max-width: $mobile) {
+        min-height: 60vh;
+    }
+
+    @media screen and (min-width: 412px) and (max-height: 940px) {
+        min-height: 67vh;
+    }
+
+    @media screen and (min-width: 700px) {
+        min-height: 70vh;
+        padding-right: 35px;
+        padding-left: 35px;
+    }
+
+    @media screen and (min-width: 1024px) {
+        min-height: 70vh;
+        padding: 37px 35px 70px;
+    }
+
+    @media screen and (min-width: 1170px) {
+        padding-right: 55px;
+        padding-left: 55px;
+    }
+
+    @media screen and (min-width: $desktop) {
+        padding-right: 165px;
+        padding-left: 165px;
+    }
+
+    .title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 21px;
+        color: #ffffff;
+
+        @include font('Open Sans', 600, 20px, 1.7);
+
+        @media screen and (min-width: $tablet) {
+            font-size: 24px;
+        }
+
+        @media screen and (min-width: 1200px) {
+            font-size: 36px;
+        }
+    }
+
+    .text {
+        text-align: center;
+
+@include font('Montserrat', 400, 14px, 1.4);
+        @media screen and (min-width: $tablet) {
+            font-size: 16px;
+        }
+
+        @media screen and (min-width: 1200px) {
+            font-size: 18px;
+        }
+    }
+
+    button {
+        width: 334px;
+        margin: 0 auto;
+    }
+}

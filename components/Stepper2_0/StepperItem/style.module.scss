@@ -1,0 +1,117 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+$num-elements: 7;
+$from-top: 0;
+$offset: 145px;
+$mobile-offset: 102px;
+
+
+.item {
+  position: absolute;
+  width: 100%;
+
+  @include font('Montserrat', 600, 24px, 1.35);
+
+  @media screen and (max-width: 520px) {
+    @include font('Montserrat', 600, 16px, 1.35);
+  }
+}
+
+.leftItem {
+  left: 0;
+
+  .circle {
+    left: -15px;
+  }
+
+  .info {
+    margin-left: 50px;
+
+    @media screen and (max-width: 530px){
+      margin-left: 35px;
+    }
+  }
+}
+
+.rightItem {
+  right: 0;
+
+  .circle {
+    right: -15px;
+  }
+
+  .info {
+    margin-right: 80px;
+    align-items: flex-end;
+
+    p:nth-child(2) {
+      text-align: end;
+    }
+
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  top: -25px;
+  width: 400px;
+  height: 100px;
+
+  @media screen and (max-width: 520px){
+    width: 90%;
+    height: 90px;
+  }
+
+  p:nth-child(2) {
+    @include font('Montserrat', 400, 16px, 1.35);
+
+    @media screen and (max-width: 530px){
+      font-size: 14px;
+    }
+  }
+}
+
+.circle {
+  width: 50px;
+  height: 50px;
+  background-color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 50px;
+  position: absolute;
+  color: #006D54;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+  @media screen and (max-width: 520px) {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+}
+
+
+@media screen and (min-width: 520px){
+  @for $i from 1 through $num-elements {
+    .item:nth-child(#{$i}) {
+      top: $from-top;
+    }
+  
+    $from-top: $from-top + $offset;
+  }
+}
+
+
+@media screen and (max-width: 520px){
+  @for $i from 1 through $num-elements {
+    .item:nth-child(#{$i}) {
+      top: $from-top;
+    }
+
+    $from-top: $from-top + $mobile-offset;
+  }
+}

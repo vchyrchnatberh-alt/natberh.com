@@ -1,0 +1,31 @@
+.container {
+  // height: 1000px;
+  position: relative;
+  // background-image: url('/Stepper.svg');
+  // background-repeat: no-repeat;
+  // background-position: center;
+  
+
+  svg {
+    margin-top: 50px;
+
+    @media screen and (max-width: 520px){
+      margin-top: 0;
+    }
+  }
+}
+
+.animation{
+  animation-name: stepperAni;
+}
+
+@keyframes stepperAni {
+  0%{
+    transform: translateY(200px);
+    opacity: 0;
+  }
+  100%{
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

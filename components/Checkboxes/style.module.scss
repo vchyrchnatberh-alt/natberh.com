@@ -1,0 +1,49 @@
+.container {
+  width: 75%;
+  height: max-content;
+  background-color: transparent;
+  display: flex;
+  padding: 0;
+  flex-wrap: wrap;
+  border: none;
+  margin: -11px;
+  width: 100%;
+  margin-top: 1.5rem;
+
+  .checkbox {
+    width: 148px;
+    height: 44px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 44px;
+    border-radius: 19px;
+    cursor: pointer;
+    margin: 11px;
+    background-color: transparent;
+    color: #6aad85;
+    border: 1px solid #6aad85;
+  }
+
+  .checkbox:hover {
+    background-color: #025744;
+  }
+
+  .checkboxChecked {
+    width: 148px;
+    height: 44px;
+    margin: 11px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 44px;
+    border-radius: 19px;
+    cursor: pointer;
+
+    background-color: #6aad85;
+    color: white;
+    border: none;
+  }
+
+  .checkboxChecked:hover {
+    background-color: #4f8063;
+  }
+}

@@ -1,0 +1,38 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.wrapper {
+  margin: 0 auto;
+    padding-top: 100px;
+  @media screen and (min-width: 1200px) {
+    padding-top: 130px;
+  }
+}
+.title {
+  @include font('Montserrat', 600, 24px, 1.35);
+  color: $accent-color;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  text-align: center;
+  @media screen and (min-width: $tablet) {
+    font-size: 30px;
+  }
+  @media screen and (min-width: $desktop) {
+    font-size: 56px;
+  }
+}
+.content {
+  @include font('Montserrat', 400, 16px, 1.4);
+  padding: 0 15px;
+  margin: 0 auto 30px;
+  color: $shade-color;
+  text-align: left;
+  max-width: 620px;
+  @media screen and (min-width: $tablet) {
+    margin-bottom: 40px;
+  }
+  @media screen and (min-width: $desktop) {
+    margin-bottom: 50px;
+  }
+}

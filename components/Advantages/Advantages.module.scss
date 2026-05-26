@@ -1,0 +1,119 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.wrapper {
+  padding: 40px 15px 0;
+  @media screen and (min-width: $tablet) {
+    padding: 25px 35px 20px;
+  }
+  @media screen and (min-width: 1000px) {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+  @media screen and (min-width: 1200px) {
+    padding: 45px 165px 20px;
+  }
+}
+
+.list {
+  @extend %flex-center-style;
+  flex-direction: column;
+  margin-top: 30px;
+  @media screen and (min-width: $tablet) {
+    margin: 35px -15px 0;
+    flex-direction: row;
+  }
+  @media screen and (min-width: 1200px) {
+    margin: 35px -15px 0;
+  }
+}
+.item {
+  @extend %flex-center-style;
+  flex-direction: column;
+  justify-content: start;
+  @media screen and (max-width: 767px){
+    &:not(:last-child) {
+      margin-bottom: 30px;
+    }
+  }
+  @media screen and (min-width: $tablet) {
+    margin: 0 15px;
+    flex-basis: calc((100% - 2 * 30px) / 2);
+  }
+  @media screen and (min-width: $desktop) {
+    margin: 0 25px;
+    flex-basis: calc((100% - 3 * 50px) / 3);
+  }
+}
+.subtitle {
+  @include font('Montserrat', 600, 18px, 1.36);
+  letter-spacing: 0.115;
+  text-transform: uppercase;
+  color: $secondary-color;
+  margin: 15px 0 23px;
+  
+  @media screen and (min-width: $tablet) {
+    font-size: 22px;
+  }
+  @media screen and (min-width: $desktop) {
+    font-size: 24px;
+  }
+}
+.content {
+  @include font('Montserrat', 400, 14px, 1.4);
+  color: $shade-color;
+  text-align: center;
+  height: calc(14px * 1.4 * 2);
+  @media screen and (min-width: $tablet) {
+    font-size: 16px;
+  }
+  @media screen and (min-width: $desktop) {
+    font-size: 22px;
+  }
+}
+.titleExist {
+  margin-bottom: 30px;
+  @media screen and (min-width: $tablet) {
+    margin-bottom: 40px;
+  }
+  @media screen and (min-width: 1200px) {
+    margin-bottom: 60px;
+  }
+}
+.picture {
+  @extend %flex-center-style;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: linear-gradient(317.33deg, #002019 0%, #0A9677 72.69%, #FFFFFF 96.25%);
+}
+
+.titleAnimation{
+  animation-name: titleAni;
+}
+.listAnimation{
+  animation-name: listAni;
+}
+
+@keyframes titleAni {
+  0%{
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100%{
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes listAni {
+  0%{
+    transform: translateY(200px);
+    opacity: 0;
+  }
+  100%{
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

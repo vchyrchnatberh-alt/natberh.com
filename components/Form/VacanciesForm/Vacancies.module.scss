@@ -1,0 +1,129 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.form {
+  width: 100%;
+  @extend %flex-center-style;
+  flex-direction: column;
+  font-family: "Inter";
+  margin-top: 30px;
+  @media screen and (min-width: $tablet) {
+    margin-top: 40px;
+  }
+  :global {
+   .ant-form-item .ant-form-item-label > label {
+      color: white !important;
+    }
+  }
+
+  .formItem {
+    position: relative;
+    width: 100%;
+    @media screen and (min-width: $tablet) {
+      width: 480px;
+    }
+    :global {
+      .ant-form-item-label > label.ant-form-item-required:before {
+        content: unset;
+      }
+      .ant-form-item-label  {
+        color: white !important;
+      }
+    }
+  }
+
+  .input {
+    @include font("Montserrat", 400, 16px, 1.4);
+    :global {
+      .ant-input {
+        background-color: transparent;
+        color: white;
+      }
+      .ant-input-suffix {
+        margin-inline-end: 6px !important;
+        .anticon.ant-input-password-icon {
+          color: white;
+        }
+      }
+    }
+    @media screen and (max-width: 767px) {
+      min-width: 260px;
+      height: 40px;
+      padding: 8px;
+    }
+
+    border-radius: 0;
+    width: 100%;
+    height: 56px;
+    color: white;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+
+    &:focus,
+    &:hover {
+      box-shadow: none;
+      border-bottom: 2px solid #6aad85;
+    }
+  }
+
+.textarea {
+  @include font("Montserrat", 400, 16px, 1.4);
+  :global {
+    .ant-input {
+      background-color: transparent;
+      color: white;
+    }
+    .ant-input-suffix {
+      margin-inline-end: 6px !important;
+      .anticon.ant-input-password-icon {
+        color: white;
+      }
+    }
+  }
+  @media screen and (max-width: 767px) {
+    min-width: 260px;
+    padding: 8px;
+  }
+
+  width: 100%;
+  color: white;
+  border: none;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+
+  &:focus,
+  &:hover {
+    box-shadow: none;
+    border-bottom: 2px solid #6aad85;
+  }
+}
+  .input:focus {
+    outline: none;
+    border-bottom: 2px solid #6aad85;
+  }
+
+  .error {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 15px;
+    color: #eb5757;
+    padding-top: 8px;
+    position: absolute;
+    bottom: -30px;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 16px;
+    background-color: #0c9955;
+    color: white;
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    height: 48px;
+  }
+}

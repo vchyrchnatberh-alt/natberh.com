@@ -1,0 +1,23 @@
+@mixin bordered($color) {
+  border: 1px solid $color;
+}
+@mixin transition($property) {
+  transition: $property $transition-duration $transition-timing-function;
+}
+@mixin animation($declaration, $duration, $delay) {
+  animation: $declaration;
+  animation-declaration: $duration;
+  animation-delay: $delay;
+}
+@mixin font($fF, $fW, $fS, $lH) {
+  font-family: $fF;
+  font-weight: $fW;
+  font-size: $fS;
+  line-height: $lH;
+}
+
+@mixin serviceCard($name, $item) {
+  .card.#{$name}:after {
+    content: $item;
+  }
+}

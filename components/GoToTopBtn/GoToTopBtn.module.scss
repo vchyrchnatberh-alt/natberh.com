@@ -1,0 +1,51 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.goToTopButton {
+  position: fixed;
+  z-index: 50;
+  right: 30px;
+  bottom: 40px;
+  width: 45px;
+  height: 45px;
+  outline: none;
+  border: none;
+  border-radius: 50%;
+  background-color: $link-color;
+  color: $white-color;
+  cursor: pointer;
+  @extend %flex-center-style;
+  transition: background-color 0.25s ease-in;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background-color: $tertiary-color;
+  }
+
+  h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1;
+  }
+
+  @media (max-width: 576px) {
+      right: 15px;
+      bottom: 40px;
+      width: 35px;
+      height: 35px;
+
+      h3 {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.2;
+    }
+  }
+
+  @media (min-width: 577px) and (max-width: 768px) {
+      right: 15px;
+      bottom: 45px;
+      width: 40px;
+      height: 40px;
+  }
+}

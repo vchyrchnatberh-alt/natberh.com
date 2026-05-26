@@ -1,0 +1,127 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.wrapper {
+  margin: 0 auto;
+  padding: 100px 30px 30px;
+  @media screen and (min-width: $tablet) {
+    padding-bottom: 65px;
+  }
+
+  @media screen and (min-width: 1200px) {
+    padding: 130px 65px 65px;
+  }
+
+  @media screen and (min-width: $desktop) {
+    padding: 130px 105px 65px;
+  }
+}
+
+.title {
+  @include font("Montserrat", 600, 24px, 1.35);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  color: $accent-color;
+  text-align: center;
+
+  @media screen and (min-width: $tablet) {
+    font-size: 30px;
+  }
+
+  @media screen and (min-width: $desktop) {
+    font-size: 56px;
+  }
+}
+
+.content {
+  @include font("Montserrat", 400, 16px, 1.4);
+  margin: 0 auto 30px;
+  text-align: left;
+  color: $shade-color;
+  max-width: 100%;
+  @media screen and (min-width: $tablet) {
+    max-width: 85%;
+  }
+}
+
+.list {
+  box-shadow: 0px 0px 15px #c1c1c1;
+
+  @media screen and (max-width: 700px) {
+    &:not(:last-child) {
+      margin-bottom: 30px;
+    }
+  }
+
+  @media screen and (min-width: 701px) {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+.card {
+  transition: all 0.5s;
+  background-color: white;
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-height: 360px;
+  padding: 30px 35px;
+
+  @media screen and (max-width: 700px) {
+    &:not(:last-child) {
+      margin-bottom: 30px;
+    }
+  }
+
+  @media screen and (max-width: $mobile) {
+    max-height: max-content;
+  }
+
+  @media screen and (min-width: 701px) {
+    flex-basis: calc(100% / 2);
+  }
+  @media screen and (min-width: 1200px) {
+    flex-basis: calc(100% / 3);
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 30px #005841;
+    z-index: 9;
+  }
+}
+
+.subtitle {
+  @include font("Montserrat", 600, 20px, 1.4);
+  margin: 25px 0;
+  color: $dark-color;
+  height: calc(14px * 1.4 * 2);
+}
+
+.item {
+  display: flex;
+  // justify-content: flex-start;
+  align-items: baseline;
+  @include font("Montserrat", 400, 14px, 1.35);
+  color: $tertiary-color;
+  text-align: left;
+
+  &:not(:last-child) {
+    margin-bottom: 20px;
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    min-width: 10px;
+    height: 10px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background-color: $mark-color;
+  }
+}

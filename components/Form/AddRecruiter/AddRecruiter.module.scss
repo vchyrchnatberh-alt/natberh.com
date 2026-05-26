@@ -1,0 +1,97 @@
+.blockAddRecruiter{
+    margin-top: 36px;
+}
+.blockForm{
+    display: flex;
+}
+.blockImage{
+    border: 5px solid #FFFFFF;
+    border-radius: 10px;
+    height: 263px;
+    margin-right: 36px;
+    width: 197px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+:global {
+    .ant-form-item-control-input-content{
+        width: 195px;
+        padding: 10px;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+.ant-upload-wrapper{
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+}}
+}
+.blockFormItem{
+    display: block;
+    width: 100%;
+    .item {
+        :global {
+            .ant-form-item-required{
+        color: #FFFFFF;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 18px;
+            }
+        .ant-form-item-required::before {
+             content: unset !important;
+            }
+        }
+           
+            .input {
+                height: 56px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 6px;
+                }
+            }}
+.upload {
+    :global {
+    .anticon-camera{
+display: flex;
+justify-content: center;
+    }}
+    .cameraOutlined svg {
+            height: 50px;
+            width: 50px;
+            fill: white;
+            margin-bottom: 15px;
+        }
+        
+    .textUpload{
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    color: #FFFFFF;
+}
+}
+.button{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        margin: auto;
+        width: 100%;
+        background: #0C9955;
+        border-radius: 8px;
+
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 17px;
+        text-align: center;
+        color: #FFFFFF;
+}
+
+// .cameraOutlined {
+//     :global {
+//         .anticon anticon-camera {
+//             display: flex !important;
+//             justify-content: center !important;
+//         }
+//     }
+// }

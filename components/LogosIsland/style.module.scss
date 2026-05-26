@@ -1,0 +1,63 @@
+$num-elements: 15;
+$angle: 360 / $num-elements;
+$rot: 0;
+$circle-size: 50px;
+$radius: 300px;
+
+$center-num-elements: 8;
+$center-angle: 360 / $center-num-elements;
+$center-rot: 0;
+$center-radius: 160px;
+
+
+.container {
+  width: $radius;
+  height: $radius;
+  border-radius: 50%;
+  position: relative;
+
+  .circle {
+    width: $circle-size;
+    height: $circle-size;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -($circle-size / 2);
+  }
+
+  .centerCircle {
+    width: $center-radius;
+    height: $center-radius;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -($center-radius / 2);
+
+    .centerLogos {
+      width: $circle-size;
+      height: $circle-size;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -($circle-size / 2);
+    }
+  }
+}
+
+
+
+@for $i from 1 through $num-elements {
+  .circle:nth-child(#{$i}) {
+    transform: rotate($rot * 1deg) translate($radius/2) rotate($rot * -1deg);
+  }
+
+  $rot: $rot + $angle;
+}
+
+@for $i from 1 through $center-num-elements {
+  .centerLogos:nth-child(#{$i}) {
+    transform: rotate($center-rot * 1deg) translate($center-radius/2) rotate($center-rot * -1deg);
+  }
+
+  $center-rot: $center-rot + $center-angle;
+}

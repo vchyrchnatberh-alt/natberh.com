@@ -1,0 +1,159 @@
+@import 'styles/utils/variables';
+
+@import 'styles/utils/mixins';
+
+@import 'styles/utils/placeholders';
+
+.container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+    padding: 35px 15px 0;
+
+    @media screen and (min-width: $tablet) {
+        padding: 45px 50px 0;
+    }
+
+    @media screen and (min-width: 1440px) {
+        padding: 60px 135px 0;
+    }
+
+    &.contacts {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        padding: 95px 15px 0;
+
+        @media screen and (min-width: $tablet) {
+            min-width: $tablet;
+            min-height: 81vh;
+            padding: 90px 50px 0;
+        }
+
+        @media screen and (min-width: 1200px) {
+            padding-top: 120px;
+        }
+
+        @media screen and (min-width: $desktop) {
+            width: $desktop;
+            padding: 120px 135px 0;
+        }
+    }
+}
+
+.title {
+    margin-bottom: 30px;
+    text-align: center;
+    text-decoration: underline;
+    text-transform: uppercase;
+
+    @include font('Montserrat', 600, 20px, 1.4);
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    padding-left: 10px;
+
+    @include font('Montserrat', 600, 20px, 1.4);
+
+    @media screen and (max-width: $mobile) {
+        padding: 0 10px;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    @media screen and (min-width: 430px) and (min-height: 932px) {
+        padding: 0 15px;
+    }
+
+    @media screen and (min-width: 481px) and (max-width: $tablet) {
+        padding-left: 0;
+        font-size: 22px;
+    }
+
+    @media screen and (min-width: 1200px) {
+        margin-bottom: 65px;
+        font-size: 32px;
+    }
+}
+
+.link {
+    transition: color 0.25s ease-in;
+
+    &:hover {
+        color: $hover-color;
+        cursor: pointer;
+    }
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.contacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0 0 15px;
+    gap: 50px;
+
+    @media screen and (min-width: $tablet) {
+        align-items: flex-end;
+        gap: 100px;
+        flex-wrap: nowrap;
+        width: 678px;
+    }
+}
+
+.contact {
+    width: max-content;
+    text-align: left;
+
+    @include font('Montserrat', 400, 20px, 1.4);
+
+    @media screen and (max-width: 540px) {
+        text-align: right;
+        font-size: 16px;
+    }
+}
+
+.titleAnimation {
+    animation-name: titleAni;
+}
+
+.contactsAnimation {
+    animation-name: contactsAni;
+}
+
+@keyframes titleAni {
+    0% {
+        opacity: 0;
+        transform: translateX(350px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes contactsAni {
+    0% {
+        opacity: 0;
+        transform: translateY(200px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

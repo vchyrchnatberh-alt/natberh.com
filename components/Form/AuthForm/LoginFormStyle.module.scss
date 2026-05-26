@@ -1,0 +1,163 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("/background/authBackground.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 10vh 15px;
+  @media screen and (min-width: $tablet) {
+    padding-top: 20vh;
+  }
+}
+.formBox {
+  @extend %flex-center-style;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 580px;
+  padding: 20px 15px 5px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  @media screen and (min-width: 460px) {
+padding: 30px 30px 10px;
+  }
+  @media screen and (min-width: $tablet) {
+    padding: 35px 50px 15px;
+  }
+}
+.subtitle {
+  @include font("Montserrat", 700, 20px, 1.4);
+  margin-bottom: 25px;
+  @media screen and (min-width: $tablet) {
+    font-size: 28px;
+    margin-bottom: 35px;
+  }
+}
+
+.form {
+  width: 100%;
+  @extend %flex-center-style;
+  flex-direction: column;
+  font-family: "Inter";
+
+  .formItem {
+    position: relative;
+    width: 100%;
+    @media screen and (min-width: $tablet) {
+      width: 480px;
+    }
+    :global {
+      .ant-form-item-label > label.ant-form-item-required:before {
+        content: unset;
+      }
+     label.ant-form-item-required {
+        color:white !important;
+      }
+    }
+  }
+
+  .input {
+    @include font("Montserrat", 400, 16px, 1.4);
+    :global {
+      .ant-input {
+        background-color: transparent;
+        color: white;
+      }
+      .ant-input-suffix {
+        margin-inline-end: 6px !important;
+        .anticon.ant-input-password-icon {
+          color: white;
+        }
+      }
+    }
+    @media screen and (max-width: 767px) {
+      min-width: 260px;
+      height: 40px;
+      padding: 8px;
+    }
+
+    border-radius: 0;
+    width: 100%;
+    height: 56px;
+    color: white;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+
+    &:focus,
+    &:hover {
+      box-shadow: none;
+      border-bottom: 2px solid #6aad85;
+    }
+  }
+
+  .inputIcon {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 10px;
+  }
+
+  .input:focus {
+    outline: none;
+    border-bottom: 2px solid #6aad85;
+  }
+
+  .error {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 15px;
+    color: #eb5757;
+    padding-top: 8px;
+    position: absolute;
+    bottom: -30px;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 16px;
+    background-color: #0C9955;
+    color: white;
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    height: 48px;
+    &:hover {
+      cursor: pointer;
+      color: #fff;
+    }
+    &::after {
+      content: "";
+      background: #086337;
+      position: absolute;
+      z-index: -1;
+      padding: 0.85em 0.75em;
+      display: block;
+      transition: all 0.35s;
+      top: 0;
+      bottom: 0;
+      left: -100%;
+      right: 100%;
+      border-top-right-radius: 39px;
+      border-bottom-right-radius: 39px;
+    }
+  
+    &:hover::after {
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      transition: all 0.35s;
+    }
+  }
+}
+
+

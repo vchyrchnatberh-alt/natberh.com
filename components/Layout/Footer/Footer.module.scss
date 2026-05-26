@@ -1,0 +1,110 @@
+@import "styles/utils/variables";
+@import "styles/utils/mixins";
+@import "styles/utils/placeholders";
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-top: 1px solid #FFFFFF;
+  padding: 25px 0;
+
+  @media screen and (min-width: $tablet) {
+    padding: 35px 0;
+  }
+}
+
+.socialList {
+  @extend %flex-center-style;
+  // margin-bottom: 22px;
+
+  & li:not(:last-child) {
+    margin-right: 20px;
+
+    @media screen and (min-width: $desktop) {
+      margin-right: 30px;
+    }
+  }
+
+  a img {
+    width: 70px;
+    height: 70px;
+
+    opacity: 1;
+    transition: opacity 0.25s ease-in;
+
+      &:hover {
+        opacity: 0.65;
+        cursor: pointer;
+      }
+
+    @media screen and (min-width: $tablet) {
+      width: 90px;
+      height: 90px;
+    }
+
+    @media screen and (min-width: $desktop) {
+      width: 100px;
+      height: 100px;
+    }
+  }
+}
+
+.logo {
+  display: block;
+  @include font("Montserrat", 700, 18px, 1.17);
+  transition: color 0.25s ease-in;
+
+  &:hover {
+    cursor: pointer;
+    color: $hover-color;
+  }
+
+  @media screen and (min-width: $tablet) {
+    font-size: 20px;
+    margin-bottom: 35px;
+  }
+
+  @media screen and (min-width: $desktop) {
+    font-size: 24px;
+    margin-bottom: 50px;
+  }
+}
+
+.navlist {
+  @extend %flex-center-style;
+  width: 100%;
+}
+
+.navitem {
+  @include font('Montserrat', 400, 16px, 1.39);
+  transition: color 0.15s ease-in;
+
+  @media screen and (min-width: $tablet) {
+    font-size: 18px;
+  }
+
+  &:not(:last-child) {
+    margin-right: 22px;
+
+    @media screen and (min-width: $tablet) {
+      margin-right: 45px;
+    }
+
+    @media screen and (min-width: $desktop) {
+      margin-right: 76px;
+    }
+  }
+
+  &:hover {
+    cursor: pointer;
+    color: $hover-color;
+  }
+}
+
+// .navlink {
+//   &__active {
+//     border-bottom: 1px solid $white-color;
+//   }
+// }
